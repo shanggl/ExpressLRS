@@ -139,6 +139,12 @@ transitioning from FS mode and the other from Standby mode. This causes the tx d
     }
 #endif
 
+    //set to standby
+    SetMode(LR1121_MODE_STDBY_RC, SX12XX_Radio_All);
+    //set tcxo
+    // 设置 TCXO：第一个字节为电压，第二个字节为启动时间的编码（按 datasheet 要求）
+    uint8_t tcxoVBbuf[4] = {LR11XX_SYSTEM_TCXO_CTRL_1_8v, LR1121_TCXO_DELAY_STEPS>>16,LR1121_TCXO_DELAY_STEPS>>8,LR1121_TCXO_DELAY_STEPS&0xff}; // 1.8V, 2048us startups
+    hal.WriteCommand(LR11XX_SYSTEM_SET_TCXO_MODE_OC, tcxoVBbuf, sizeof(tcxoVBbuf), SX12XX_Radio_All); // 1.8V, startup per second byte
     // 2.1.3.1 CalibImage
     uint8_t CalImagebuf[2];
     CalImagebuf[0] = ((minimumFrequency / 1000000 ) - 1) / 4;       // Freq1 = floor( (fmin_mhz - 1)/4)
@@ -181,7 +187,7 @@ void LR1121Driver::Config(uint8_t bw, uint8_t sf, uint8_t cr, uint32_t regfreq,
 
     SetRxTimeoutUs(interval);
 
-    SetMode(LR1121_MODE_STDBY_RC, radioNumber);
+    SetMode(LR1121_MODE_STDBY_XOSC, radioNumber);
 
     useFSK = setFSKModulation;
     

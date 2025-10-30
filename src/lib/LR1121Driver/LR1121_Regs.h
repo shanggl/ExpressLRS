@@ -404,3 +404,18 @@ typedef enum
 {
     LR11XX_RADIO_GFSK_FDEV_100k = 100
 } lr11xx_radio_gfsk_fdev_t;
+
+
+typedef enum
+{
+    LR11XX_SYSTEM_TCXO_CTRL_1_6v = 0x00,
+    LR11XX_SYSTEM_TCXO_CTRL_1_7v = 0x01,
+    LR11XX_SYSTEM_TCXO_CTRL_1_8v = 0x02,
+    LR11XX_SYSTEM_TCXO_CTRL_2_2v = 0x03,
+    LR11XX_SYSTEM_TCXO_CTRL_2_4v = 0x04,
+    LR11XX_SYSTEM_TCXO_CTRL_2_7v = 0x05,
+    LR11XX_SYSTEM_TCXO_CTRL_3_0v = 0x06,
+    LR11XX_SYSTEM_TCXO_CTRL_3_3v = 0x07
+} lr11xx_system_tcxo_ctrl_t;
+
+#define LR1121_TCXO_DELAY_STEPS 33 
